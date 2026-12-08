@@ -111,14 +111,14 @@ export default class Home extends Arc.Page {
                                     className: "arc-muted"
                                 })
 
-                                new Arc.FlexCard({
+                                /*new Arc.FlexCard({
                                     title: "Download Arc",
                                     text: "Get the latest version of Arc from GitHub.",
                                     icon: "download",
                                     background: "linear-gradient(135deg, #4CAF50, #81C784)",
                                     type: "large",
                                     href: "https://github.com/danielrea/arc"
-                                })
+                                })*/
                             ]
                         })
                     ]
