@@ -1,4 +1,4 @@
-import Component from "./components/js/Component.js";
+import Component from "./Component.js";
 
 export default class PageBreak extends Component {
 

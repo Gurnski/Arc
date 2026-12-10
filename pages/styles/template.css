@@ -1,0 +1,11 @@
+/* A STARTER FOR A NEW PAGE'S STYLES. Goes with pages/template.js: copy both, and see the
+   steps at the top of that file.
+
+   Only for rules that belong to this one page. PageLoader loads the file when the page
+   opens and removes it when the page closes, so nothing here reaches another page.
+   Arc's components bring their own styles; this only adjusts them for this page. */
+
+/* An example: keep this page's section heading to a comfortable line length */
+.template-heading h2 {
+  max-width: 20ch;
+}

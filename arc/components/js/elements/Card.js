@@ -32,15 +32,20 @@ export default class Card extends Component {
             card.appendChild(icon);
         }
 
-        const title = document.createElement("h3");
-        title.className = "arc-card-title";
-        title.textContent = this.title;
-        card.appendChild(title);
+        // Left out when empty, so a card with only a title doesn't get a gap under it
+        if (this.title) {
+            const title = document.createElement("h3");
+            title.className = "arc-card-title";
+            title.textContent = this.title;
+            card.appendChild(title);
+        }
 
-        const text = document.createElement("p");
-        text.className = "arc-card-text";
-        text.textContent = this.text;
-        card.appendChild(text);
+        if (this.text) {
+            const text = document.createElement("p");
+            text.className = "arc-card-text";
+            text.textContent = this.text;
+            card.appendChild(text);
+        }
 
         // The CSS draws the light at --x/--y, so this only has to say where the pointer is.
         card.addEventListener("pointermove", (event) => {

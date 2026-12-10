@@ -77,7 +77,7 @@ export default class Orbit extends Component {
     }
 
     tick(time) {
-        // Pages don't unmount their children, so stop once the orbit has been taken off the page.
+        // In case the orbit was taken off the page some other way than unmount()
         if (!this.element || !this.element.isConnected) {
             this.frame = null;
             return;

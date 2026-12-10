@@ -8,6 +8,8 @@ import Component from "./Component.js";
 export default class Page extends Component {
     static title = "";
     static description = "";
+    static keywords = "";
+    static author = "";
     // Stylesheets only this page uses, relative to the page's file. They're loaded before the
     // page appears and removed when another page replaces it.
     static styles = [];

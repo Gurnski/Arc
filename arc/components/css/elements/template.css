@@ -1,0 +1,36 @@
+/* A STARTER FOR A NEW ELEMENT'S STYLES. Goes with Template.js: copy both, and see the steps
+   at the top of that file.
+
+   Use Arc's tokens (the --arc-* values at the top of arc.css) rather than fixed colours and
+   sizes, so the element changes with the rest of the site. The value after each comma is
+   what's used if the token is missing. */
+
+.arc-template {
+  display: flex;
+  flex-direction: column;
+  gap: var(--arc-space-s, 0.75rem);
+  padding: var(--arc-space-l, 1.5rem);
+  border: 1px solid var(--arc-line, rgba(255, 255, 255, 0.08));
+  border-radius: var(--arc-radius-l, 22px);
+  background: var(--arc-surface-raised, #1b1828);
+  transition: border-color var(--arc-duration, 0.35s) ease;
+}
+
+.arc-template:hover {
+  border-color: var(--arc-line-strong, rgba(255, 255, 255, 0.16));
+}
+
+.arc-template-title {
+  font-size: var(--arc-step-1, 1.25rem);
+}
+
+.arc-template-body {
+  color: var(--arc-text-muted, #a29db8);
+}
+
+/* Narrow screens. Arc's layouts are written for phones first, so most elements don't need this. */
+@media (max-width: 40rem) {
+  .arc-template {
+    padding: var(--arc-space-m, 1rem);
+  }
+}

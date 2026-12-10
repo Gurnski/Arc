@@ -1,6 +1,6 @@
-// This file checks the site to ensure that the site conforms to WGAC standards.
+// This file checks the site to ensure that the site conforms to WCAG standards.
 
-export default class WGAC {
+export default class WCAG {
     static Arc = {
         checkAccessibility: checkAccessibility
     };
@@ -32,8 +32,8 @@ function checkAccessibility() {
         const color = style.color;
         const backgroundColor = style.backgroundColor;
         if (color && backgroundColor) {
-            const contrastRatio = this.getContrastRatio(color, backgroundColor);
-            if (contrastRatio < 7) {
+            const contrastRatio = getContrastRatio(color, backgroundColor);
+            if (contrastRatio !== null && contrastRatio < 7) {
                 issues.push(`Element "${element.tagName}" has insufficient color contrast: ${contrastRatio.toFixed(2)}.`);
             }
         }
@@ -79,4 +79,41 @@ function checkAccessibility() {
     });    
 
     return issues;
-};
+}
+
+// The contrast ratio between two colours as getComputedStyle() gives them, e.g. "rgb(243, 241, 250)".
+// It runs from 1 (the same colour) to 21 (black on white). Returns null when it can't tell,
+// which includes a see-through background: the colour behind it belongs to another element.
+function getContrastRatio(color, backgroundColor) {
+    const text = parseColor(color);
+    const background = parseColor(backgroundColor);
+
+    if (!text || !background || background.alpha === 0) {
+        return null;
+    }
+
+    const lighter = Math.max(luminance(text), luminance(background));
+    const darker = Math.min(luminance(text), luminance(background));
+    return (lighter + 0.05) / (darker + 0.05);
+}
+
+function parseColor(value) {
+    const parts = value.match(/[\d.]+/g);
+
+    if (!value.startsWith("rgb") || !parts || parts.length < 3) {
+        return null;
+    }
+
+    const [red, green, blue, alpha = 1] = parts.map(Number);
+    return { red, green, blue, alpha };
+}
+
+// How bright a colour looks, from 0 (black) to 1 (white), using the formula in WCAG
+function luminance({ red, green, blue }) {
+    const [r, g, b] = [red, green, blue].map((channel) => {
+        const value = channel / 255;
+        return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    });
+
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}

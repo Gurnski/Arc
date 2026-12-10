@@ -40,8 +40,14 @@ const Meta = {
     },
 
     // Finds the <meta name="..."> tag, creating it if it doesn't exist, and sets its content.
+    // With no content the tag is removed, so one page's value can't be left behind on the next.
     setTag(name, content) {
         let tag = document.head.querySelector(`meta[name="${name}"]`);
+
+        if (!content) {
+            if (tag) tag.remove();
+            return;
+        }
 
         if (!tag) {
             tag = document.createElement("meta");

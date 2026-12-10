@@ -1,6 +1,14 @@
 /* The site's own stylesheet, shared by every page. Loaded by Arc.init() in script.js, after
-   Arc's arc.css, so anything here wins. Change an Arc token (e.g. --arc-accent) in :root to
-   restyle every component at once. */
+   Arc's arc.css, so anything here wins. */
+
+/* Arc's tokens. Changing one here restyles every component that uses it. Take a line out of
+   its comment to try it; the full list is at the top of arc/components/css/arc.css. */
+:root {
+    /* --arc-gradient: linear-gradient(135deg, #67e8f9, #0891b2); */  /* buttons and highlighted words */
+    /* --arc-surface: #101820; */                                     /* raised sections */
+    /* --arc-radius-l: 12px; */                                       /* corners of cards */
+    /* --arc-content-width: 960px; */                                 /* how wide the content gets */
+}
 
 /* Ambient background: two soft purple glows and a faint dot grid that fades out
    towards the edges. Fixed, so it stays put while the page scrolls. */

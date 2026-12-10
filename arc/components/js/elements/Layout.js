@@ -98,3 +98,16 @@ export class Grid extends Group {
         }
     }
 }
+
+// New layouts go in this file, because they build on Group and Group is not exported.
+// A layout needs three things:
+//   1. A class like the one below, with its own className.
+//   2. The rules for that className in arc.css, next to .arc-stack and .arc-grid.
+//   3. Its name added to the Layout.js import and to the Arc object in arc/Arc.js.
+//
+// export class Split extends Group {
+//     static className = "arc-split";
+//
+//     // Only if it has settings of its own, the way Grid has min
+//     layout(element) {}
+// }

@@ -1,12 +1,10 @@
-/* Styles for Arc.Footer. footer.js sets --cover from 0 (fully visible) to 1 (covered). */
+/* Styles for Arc.Footer. */
 .arc-footer {
-  max-height: 30vh;
-  max-height: 30dvh;
-  display: grid;
-  /* Content centred in the space above, scroll hint underneath it */
-  grid-template-rows: 1fr auto;
-  place-items: center;
-  gap: var(--arc-space-l, 1.5rem);
-  padding-block: var(--arc-space-xl, 2.5rem) var(--arc-space-l, 1.5rem);
-  overflow: hidden;
+  /* Its own background and layer, like a raised section. Without them a pinned Arc.Hero
+     shows through the footer and sits on top of its links. */
+  position: relative;
+  z-index: 1;
+  padding-block: var(--arc-space-2xl, 4rem);
+  border-top: 1px solid var(--arc-line, rgba(255, 255, 255, 0.08));
+  background: var(--arc-bg, #0a0912);
 }

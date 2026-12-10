@@ -20,7 +20,13 @@ export default class Icon extends Component {
         // Keyboard
         keyboard: `<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>`,
         // Lightning bolt
-        bolt: `<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>`
+        bolt: `<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>`,
+        // Arrow pointing down onto a line
+        download: `<path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/>`,
+        // New icons go here: a name, then what goes inside the <svg>, drawn on a 24x24 grid,
+        // with a comma at the end of the line. A site can also add its own without touching
+        // this file, with Arc.Icon.register("name", `<path d="..."/>`).
+        // star: `<path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1-4.5-4.3 6.1-.8z"/>`,
     };
 
     static register(name, markup) {

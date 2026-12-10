@@ -1,0 +1,261 @@
+/* Styles for Arc.FlexCard. FlexCard.js adds .arc-flexcard--open to the open card and sets
+   --flexcard-count to the number of cards. Override the custom properties on .arc-flexcards
+   to restyle it. */
+
+.arc-flexcards {
+  /* How wide a closed card is. Once the row turns into a column, it's how tall one is. */
+  --flexcard-closed: 4.5rem;
+  --flexcard-icon: 2.75rem;
+  --flexcard-gap: var(--arc-space-s, 0.75rem);
+  --flexcard-height: clamp(20rem, 50vh, 26rem);
+  --flexcard-speed: 0.5s;
+  /* Just enough to centre the icon in a closed card. The 1px is the card's border. */
+  --flexcard-padding: calc((var(--flexcard-closed) - var(--flexcard-icon)) / 2 - 1px);
+  /* A guess at the open card's width, for browsers without container units */
+  --flexcard-open: 60vw;
+
+  /* Lets the cards measure this element, so the layout depends on the space the row
+     has rather than the size of the screen */
+  container-type: inline-size;
+}
+
+@supports (width: 1cqi) {
+  .arc-flexcards {
+    /* What's left of the row once the closed cards and the gaps have their share */
+    --flexcard-open: calc(100cqi - (var(--flexcard-count, 1) - 1) * (var(--flexcard-closed) + var(--flexcard-gap)));
+  }
+}
+
+.arc-flexcards-row {
+  display: flex;
+  gap: var(--flexcard-gap);
+  /* A minimum, so a card with a lot of text makes the row taller instead of being cut off */
+  min-height: var(--flexcard-height);
+}
+
+.arc-flexcard {
+  position: relative;
+  /* Keeps the shade below (z-index: -1) inside the card */
+  isolation: isolate;
+  flex: 0 0 var(--flexcard-closed);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--flexcard-padding);
+  overflow: hidden;
+  border: 1px solid var(--arc-line, rgba(255, 255, 255, 0.08));
+  border-radius: var(--arc-radius-l, 22px);
+  background: var(--flexcard-background, linear-gradient(135deg, var(--arc-violet-500, #8b5cf6), var(--arc-violet-900, #2a1166)));
+  /* After the line above, so these apply to whatever background the card was given */
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--arc-shadow, 0 20px 40px -16px rgba(0, 0, 0, 0.8));
+  /* The closing card gives up its width at the same rate the opening one takes it, so the
+     row stays full the whole way through */
+  transition:
+    flex-grow var(--flexcard-speed) var(--arc-ease-out, ease-out),
+    min-height var(--flexcard-speed) var(--arc-ease-out, ease-out),
+    border-color var(--arc-duration, 0.35s) ease;
+}
+
+.arc-flexcard--open {
+  flex-grow: 1;
+}
+
+/* A shade over the background: darker at the bottom so the text stays readable, with a
+   soft light in the top corner. Closed cards are dimmed all over. */
+.arc-flexcard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgba(255, 255, 255, 0.16), transparent 70%),
+    linear-gradient(to top, rgba(10, 9, 18, 0.88), rgba(10, 9, 18, 0.3) 60%, rgba(10, 9, 18, 0));
+  background-color: rgba(10, 9, 18, 0.5);
+  transition: background-color var(--flexcard-speed) ease;
+}
+
+.arc-flexcard--open::before {
+  background-color: transparent;
+}
+
+.arc-flexcard:not(.arc-flexcard--open):hover {
+  border-color: rgba(196, 176, 255, 0.55);
+}
+
+.arc-flexcard:not(.arc-flexcard--open):hover::before {
+  background-color: rgba(10, 9, 18, 0.25);
+}
+
+.arc-flexcard-heading {
+  font-size: var(--arc-step-1, 1.25rem);
+  letter-spacing: -0.015em;
+}
+
+/* The icon and title. In a row of cards it's a <button>. */
+.arc-flexcard-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--arc-space-s, 0.75rem);
+  width: 100%;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+
+button.arc-flexcard-toggle {
+  cursor: pointer;
+}
+
+/* The open card can't be closed, so it doesn't look clickable */
+.arc-flexcard--open button.arc-flexcard-toggle {
+  cursor: default;
+}
+
+/* Stretches the button over the whole card, so a closed card can be clicked anywhere */
+button.arc-flexcard-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--arc-radius-l, 22px);
+}
+
+/* The focus ring goes around the card, just inside its edge, where it can't be cut off */
+.arc-flexcard-toggle:focus-visible {
+  outline: none;
+}
+
+.arc-flexcard-toggle:focus-visible::after {
+  outline: 2px solid var(--arc-violet-300, #c4b0ff);
+  outline-offset: -4px;
+}
+
+.arc-flexcard-icon {
+  flex: none;
+  width: var(--flexcard-icon);
+  height: var(--flexcard-icon);
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: rgba(10, 9, 18, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: var(--arc-step--1, 0.9rem);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.arc-flexcard-icon svg,
+.arc-flexcard-icon img {
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: contain;
+}
+
+/* Hidden in a closed card, where there's only room for the icon */
+.arc-flexcard-title {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.arc-flexcard--open .arc-flexcard-title {
+  opacity: 1;
+  transition: opacity 0.4s ease 0.15s;
+}
+
+/* The text and button. A grid row going from 0fr to 1fr is what lets the height animate,
+   and visibility keeps a closed card's button out of reach of the keyboard. */
+.arc-flexcard-body {
+  position: relative;
+  /* Above the stretched button, so the link inside can be clicked */
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--flexcard-speed) var(--arc-ease-out, ease-out),
+    opacity 0.2s ease,
+    visibility 0s linear var(--flexcard-speed);
+}
+
+.arc-flexcard--open .arc-flexcard-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--flexcard-speed) var(--arc-ease-out, ease-out),
+    opacity 0.4s ease 0.15s,
+    visibility 0s;
+}
+
+.arc-flexcard-content {
+  /* content-box, so the width below is the width of the text */
+  box-sizing: content-box;
+  /* Fixed rather than following the card, so the text doesn't re-wrap on every frame
+     while the card is opening */
+  width: min(34rem, calc(var(--flexcard-open) - 2 * var(--flexcard-padding) - 2px));
+  min-height: 0;
+  overflow: hidden;
+  /* Room for the button's focus ring inside the overflow, cancelled out by the margin */
+  padding-inline: 6px;
+  margin-inline: -6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--arc-space-s, 0.75rem);
+}
+
+/* Space above and below as margins, because padding would stop the height reaching zero */
+.arc-flexcard-content > :first-child {
+  margin-top: var(--arc-space-s, 0.75rem);
+}
+
+.arc-flexcard-content > :last-child {
+  margin-bottom: 6px;
+}
+
+.arc-flexcard-text {
+  color: rgba(255, 255, 255, 0.84);
+  font-size: var(--arc-step--1, 0.9rem);
+  line-height: 1.6;
+}
+
+/* ---------- Narrow: a column instead of a row ---------- */
+
+/* When the row is too narrow for strips, the cards stack. Closed cards become short bars
+   that keep their title, and the open one grows downwards. */
+@container (max-width: 40rem) {
+  .arc-flexcards-row {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .arc-flexcard {
+    flex: none;
+    min-height: var(--flexcard-closed);
+  }
+
+  .arc-flexcard--open {
+    min-height: 15rem;
+  }
+
+  .arc-flexcard-title {
+    opacity: 1;
+    white-space: normal;
+  }
+
+  .arc-flexcard-content {
+    width: auto;
+  }
+}

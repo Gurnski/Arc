@@ -1,4 +1,5 @@
-const settings = {
+// Arc's settings, the same values as arc/settings.json.
+export const settings = {
     "name": "Arc Framework",
     "version": "0.1",
     "description": "A framework for building single page web applications.",
@@ -8,10 +9,10 @@ const settings = {
     }
 };
 
-console.log("JSON:", settings);
-saveJsonToFile(settings, "settings.json");
-
-function saveJsonToFile(jsonData, filename) {
+// Downloads some JSON as a file, e.g. saveJsonToFile(settings, "settings.json").
+// Call it from a button or the console. Nothing in this file runs on import, so importing
+// it never starts a download.
+export function saveJsonToFile(jsonData, filename) {
     const jsonString = JSON.stringify(jsonData, null, 2); // Convert JSON to string with indentation
     const blob = new Blob([jsonString], { type: "application/json" }); // Create a Blob with the JSON data
     const url = URL.createObjectURL(blob); // Create a temporary URL for the Blob

@@ -15,8 +15,8 @@ const PageLoader = {
     pageStyles: new Set(),
 
     // Called by Arc.init() with the element pages render into, the folder they live in, the
-    // site's own title and description (used for any page that doesn't set its own), and the
-    // stylesheets every page shares.
+    // site's own title, description and keywords (used for any page that doesn't set its
+    // own), and the stylesheets every page shares.
     setup(root, pagesPath, siteMeta, siteStyles = []) {
         this.root = typeof root === "string" ? document.querySelector(root) : root;
 
@@ -97,11 +97,16 @@ const PageLoader = {
                 }
             }
 
-            // Fall back to the site's title and description, otherwise the previous page's would stay.
+            // Fall back to the site's own values, otherwise the previous page's would stay.
             Meta.set({
                 title: PageClass.title || this.siteMeta.title,
-                description: PageClass.description || this.siteMeta.description
+                description: PageClass.description || this.siteMeta.description,
+                keywords: PageClass.keywords || this.siteMeta.keywords
             });
+
+            // Called directly, because Meta.set() skips empty values and a page with no
+            // author has to clear the last page's.
+            Meta.setAuthor(PageClass.author || this.siteMeta.author || "");
 
             // On the first load the browser already starts at the top of the page. After that,
             // move back to the top and put focus on the new content.

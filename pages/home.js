@@ -33,6 +33,35 @@ const features = [
     }
 ];
 
+const steps = [
+    {
+        title: "Download Arc",
+        text: "Get the latest version of Arc from GitHub.",
+        icon: "download",
+        background: "linear-gradient(135deg, #8b5cf6, #2a1166)",
+        href: "https://github.com/Gurnski/Arc",
+        linkText: "Open on GitHub"
+    },
+    {
+        title: "Start it up",
+        text: "Call Arc.init() in script.js and tell it which element your pages go in. index.html only needs that element and one script tag.",
+        icon: "bolt",
+        background: "linear-gradient(135deg, #6366f1, #1e1b4b)"
+    },
+    {
+        title: "Write a page",
+        text: "Add a file to the pages folder that exports a class extending Arc.Page. Give it a title, then return its components from content().",
+        icon: "pages",
+        background: "linear-gradient(135deg, #a855f7, #3b0764)"
+    },
+    {
+        title: "Add components",
+        text: "Fill the page with text, buttons, layouts and cards. Each one is a small class, so you can write your own the same way.",
+        icon: "grid",
+        background: "linear-gradient(135deg, #d946ef, #4a044e)"
+    }
+];
+
 export default class Home extends Arc.Page {
     static title = "Arc Framework";
     static description = "A framework for building single page web applications.";
@@ -47,7 +76,6 @@ export default class Home extends Arc.Page {
                 scrollHint: "Scroll",
                 children: [
                     new Arc.Orbit({
-                        id: "#top",
                         center: new Arc.Image("./logo.png", { alt: "Arc" }),
                         items: [
                             new Arc.Image("./assets/javascript.svg", { alt: "JavaScript" }),
@@ -110,24 +138,16 @@ export default class Home extends Arc.Page {
                                 new Arc.Text("Ready to dive in? Here's how to get started with Arc.", {
                                     className: "arc-muted"
                                 })
-
-                                /*new Arc.FlexCard({
-                                    title: "Download Arc",
-                                    text: "Get the latest version of Arc from GitHub.",
-                                    icon: "download",
-                                    background: "linear-gradient(135deg, #4CAF50, #81C784)",
-                                    type: "large",
-                                    href: "https://github.com/danielrea/arc"
-                                })*/
                             ]
-                        })
+                        }),
+                        // One step open at a time; clicking another opens it
+                        new Arc.FlexCard({ items: steps })
                     ]
                 })
             }),
 
             new Arc.Footer({
                 id: "arc-footer",
-                variant: "raised",
                 children: new Arc.Stack({
                     gap: "xl",
                     children: [
@@ -135,6 +155,7 @@ export default class Home extends Arc.Page {
                         new Arc.Text("By Daniel Rea", {
                             className: "arc-muted"
                         }),
+                        // Browsers take "#top" to mean the top of the page, so nothing needs that id
                         new Arc.Button({ text: "Back to top", href: "#top" })
                     ]
                 })
